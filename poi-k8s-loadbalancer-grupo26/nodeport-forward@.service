@@ -1,0 +1,12 @@
+[Unit]
+Description=Encaminha 0.0.0.0:%i para o NodePort do Minikube (192.168.49.2:%i)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/socat TCP-LISTEN:%i,fork,reuseaddr TCP:192.168.49.2:%i
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

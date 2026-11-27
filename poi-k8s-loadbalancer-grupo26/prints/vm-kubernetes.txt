@@ -1,0 +1,28 @@
+ubuntu@vm-k8s-grupo26:~$ kubectl get nodes
+NAME       STATUS   ROLES           AGE   VERSION
+minikube   Ready    control-plane   44h   v1.37.0
+
+ubuntu@vm-k8s-grupo26:~$ kubectl get deployments
+NAME      READY   UP-TO-DATE   AVAILABLE   AGE
+cpu-app   1/1     1            1           21h
+io-app    1/1     1            1           21h
+mem-app   1/1     1            1           21h
+
+ubuntu@vm-k8s-grupo26:~$ kubectl get pods
+NAME                       READY   STATUS    RESTARTS   AGE
+cpu-app-7b754b9f49-52qq7   1/1     Running   0          21h
+io-app-5dcfb8965d-4hzkg    1/1     Running   0          21h
+mem-app-7577564967-npzw2   1/1     Running   0          21h
+
+ubuntu@vm-k8s-grupo26:~$ kubectl get services
+NAME          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+cpu-service   NodePort    10.110.126.142   <none>        8001:30081/TCP   21h
+io-service    NodePort    10.102.67.29     <none>        8003:30083/TCP   21h
+kubernetes    ClusterIP   10.96.0.1        <none>        443/TCP          44h
+mem-service   NodePort    10.108.156.40    <none>        8002:30082/TCP   21h
+
+ubuntu@vm-k8s-grupo26:~$ systemctl is-active nodeport-forward@30081 nodeport-forward@30082 nodeport-forward@30083
+active
+active
+active
+

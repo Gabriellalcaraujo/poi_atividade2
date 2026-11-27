@@ -1,0 +1,5 @@
+ana-ramos@vtex-lab:~$ for p in 8026 8126 8226; do printf "%s:" $p; for i in $(seq 10); do printf " %s" $(curl -s -o /dev/null -w "%{http_code}" http://150.165.85.77:$p/health); done; echo; done
+8026: 200 200 200 200 200 200 200 200 200 200
+8126: 200 200 200 200 200 200 200 200 200 200
+8226: 200 200 200 200 200 200 200 200 200 200
+

@@ -1,0 +1,11 @@
+ana-ramos@vtex-lab:~$ date "+%d/%m/%Y %H:%M:%S %Z"
+26/11/2026 18:21:33 -03
+
+ana-ramos@vtex-lab:~$ curl -s -w "\nHTTP %{http_code} em %{time_total}s\n" http://150.165.85.77:8126/health
+{"status":"ok","app":"mem","pid":1}
+HTTP 200 em 0.139340s
+
+ana-ramos@vtex-lab:~$ curl -s -w "\nHTTP %{http_code} em %{time_total}s\n" "http://150.165.85.77:8126/mem?mb=64"
+{"mb":64,"bytes_lidos":1342177280,"tempo_servico_s":0.26806,"pid":1}
+HTTP 200 em 0.378972s
+
