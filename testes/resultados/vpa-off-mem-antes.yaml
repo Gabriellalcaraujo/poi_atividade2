@@ -1,0 +1,40 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"name":"mem-vpa-off","namespace":"default"},"spec":{"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"mem-app"},"updatePolicy":{"updateMode":"Off"}}}
+  creationTimestamp: "2026-12-07T23:15:48Z"
+  generation: 1
+  name: mem-vpa-off
+  namespace: default
+  resourceVersion: "1051902"
+  uid: c572b445-1889-4f92-9b57-4b047e70e8c2
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: mem-app
+  updatePolicy:
+    updateMode: "Off"
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-07T23:16:26Z"
+    status: "True"
+    type: RecommendationProvided
+  observedGeneration: 1
+  recommendation:
+    containerRecommendations:
+    - containerName: mem
+      lowerBound:
+        cpu: 25m
+        memory: 250Mi
+      target:
+        cpu: 25m
+        memory: "1312092764"
+      uncappedTarget:
+        cpu: 25m
+        memory: "1312092764"
+      upperBound:
+        cpu: 30m
+        memory: "3602244777"

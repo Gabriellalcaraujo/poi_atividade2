@@ -1,0 +1,50 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"name":"mem-vpa-recreate","namespace":"default"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"mem","maxAllowed":{"cpu":"1","memory":"1Gi"},"minAllowed":{"cpu":"50m","memory":"64Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"mem-app"},"updatePolicy":{"minReplicas":1,"updateMode":"Recreate"}}}
+  creationTimestamp: "2026-12-08T13:15:15Z"
+  generation: 1
+  name: mem-vpa-recreate
+  namespace: default
+  resourceVersion: "1053058"
+  uid: 55569888-5d51-472a-9013-98f3e524442e
+spec:
+  resourcePolicy:
+    containerPolicies:
+    - containerName: mem
+      maxAllowed:
+        cpu: "1"
+        memory: 1Gi
+      minAllowed:
+        cpu: 50m
+        memory: 64Mi
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: mem-app
+  updatePolicy:
+    minReplicas: 1
+    updateMode: Recreate
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-08T13:15:26Z"
+    status: "True"
+    type: RecommendationProvided
+  observedGeneration: 1
+  recommendation:
+    containerRecommendations:
+    - containerName: mem
+      lowerBound:
+        cpu: 50m
+        memory: 250Mi
+      target:
+        cpu: 50m
+        memory: 1Gi
+      uncappedTarget:
+        cpu: 25m
+        memory: "1312092764"
+      upperBound:
+        cpu: 50m
+        memory: 1Gi

@@ -1,0 +1,21 @@
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: mem-vpa-recreate
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: mem-app
+  updatePolicy:
+    updateMode: "Recreate"
+    minReplicas: 1
+  resourcePolicy:
+    containerPolicies:
+      - containerName: mem
+        minAllowed:
+          cpu: 50m
+          memory: 64Mi
+        maxAllowed:
+          cpu: "1"
+          memory: 1Gi

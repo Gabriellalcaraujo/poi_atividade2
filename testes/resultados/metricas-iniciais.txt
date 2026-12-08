@@ -1,0 +1,6 @@
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+minikube   386m         9%       870Mi           10%         
+NAME                       CPU(cores)   MEMORY(bytes)   
+cpu-app-7b754b9f49-52qq7   4m           30Mi            
+io-app-5dcfb8965d-4hzkg    4m           30Mi            
+mem-app-7577564967-npzw2   4m           30Mi            
